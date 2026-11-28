@@ -4,6 +4,8 @@ import {
   DUPLICATE,
   EVENT_CANCELLED,
   EVENT_NOT_FOUND,
+  INVALID_ID,
+  INVALID_SEATS,
   MESSAGES,
   NOT_ENOUGH_SEATS,
   REGISTRATION_CLOSED,
@@ -17,12 +19,14 @@ export type Code =
   | typeof DUPLICATE
   | typeof EVENT_CANCELLED
   | typeof EVENT_NOT_FOUND
+  | typeof INVALID_ID
+  | typeof INVALID_SEATS
   | typeof NOT_ENOUGH_SEATS
   | typeof REGISTRATION_CLOSED;
 
 export interface Result {
   decision: Decision;
-  code: string;
+  code: Code;
   message: string;
   seatsLeft: number | null;
 }

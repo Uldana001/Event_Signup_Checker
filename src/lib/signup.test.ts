@@ -144,4 +144,35 @@ describe('registerStudent', () => {
       { eventId: 'EV4', studentId: 'S001' },
     ]);
   });
+
+  it('T9: rejects unknown event EV9 for EVENT_NOT_FOUND', () => {
+    const state = createInitialState();
+    const before = snapshot(state);
+    const { result, state: next } = registerStudent(state, {
+      eventId: 'EV9',
+      studentId: 'S001',
+      seatsText: '1',
+    });
+    expect(result.decision).toBe('Rejected');
+    expect(result.code).toBe(EVENT_NOT_FOUND);
+    expect(result.seatsLeft).toBe(null);
+    expect(next).toBe(state);
+    expect(snapshot(state)).toBe(before);
+  });
+
+  it('T10: returns INVALID_SEATS for seatsText "0", "" and " 1"', () => {
+    const state = createInitialState();
+    const before = snapshot(state);
+    for (const seatsText of ['0', '', ' 1']) {
+      const { result, state: next } = registerStudent(state, {
+        eventId: 'EV4',
+        studentId: 'S001',
+        seatsText,
+      });
+      expect(result.decision).toBe('Validation error');
+      expect(result.code).toBe(INVALID_SEATS);
+      expect(next).toBe(state);
+      expect(snapshot(state)).toBe(before);
+    }
+  });
 });
